@@ -131,7 +131,10 @@ public partial class App : Application
 
     private VoiceOverlayWindow GetOrCreateOverlayWindow()
     {
-        return _overlayWindow;
+        return _overlayWindow ??= new VoiceOverlayWindow
+        {
+            ShowInTaskbar = false
+        };
     }
 
     private TrayMenuWindow GetOrCreateTrayMenuWindow()
