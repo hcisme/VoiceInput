@@ -11,7 +11,7 @@ public sealed class AudioCaptureService
     private const int AudioChannels = 1;
     private const int AudioBufferMilliseconds = 40;
 
-    private WaveInEvent? _waveIn;
+    private WaveIn? _waveIn;
     private readonly object _waveInLock = new();
     private bool _disposed;
 
@@ -24,21 +24,24 @@ public sealed class AudioCaptureService
             if (_disposed) return false;
             if (_waveIn is not null) return true;
 
+            WaveIn? waveIn = null;
             try
             {
-                _waveIn = new WaveInEvent
+                waveIn = new WaveIn
                 {
                     WaveFormat = new WaveFormat(AudioSampleRate, AudioBitsPerSample, AudioChannels),
                     BufferMilliseconds = AudioBufferMilliseconds
                 };
-                _waveIn.DataAvailable += OnDataAvailable;
-                _waveIn.StartRecording();
+                waveIn.DataAvailable += OnDataAvailable;
+                waveIn.RecordingStopped += OnRecordingStopped;
+                waveIn.StartRecording();
+                _waveIn = waveIn;
                 return true;
             }
             catch (Exception ex)
             {
                 Log.Error(ex, "Windows 录音服务启动失败");
-                _waveIn?.Dispose();
+                waveIn?.Dispose();
                 _waveIn = null;
                 return false;
             }
@@ -47,7 +50,7 @@ public sealed class AudioCaptureService
 
     public void Stop()
     {
-        WaveInEvent? waveIn;
+        WaveIn? waveIn;
 
         lock (_waveInLock)
         {
@@ -83,5 +86,13 @@ public sealed class AudioCaptureService
     private void OnDataAvailable(object? sender, WaveInEventArgs e)
     {
         DataAvailable?.Invoke(e.Buffer, e.BytesRecorded);
+    }
+
+    private void OnRecordingStopped(object? sender, StoppedEventArgs e)
+    {
+        if (e.Exception is not null)
+        {
+            Log.Error(e.Exception, "Windows 录音线程异常停止");
+        }
     }
 }

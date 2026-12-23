@@ -214,8 +214,9 @@ public sealed class RecordingController
                         lock (_captureGate)
                         {
                             Volatile.Write(ref _audioAccepting, 0);
-                            _audioCaptureService.Stop();
                         }
+
+                        _audioCaptureService.Stop();
 
                         await DrainPendingAudioSendsAsync();
                         await _xunfeiApi.StopAndSendLastFrameAsync();
@@ -263,8 +264,9 @@ public sealed class RecordingController
             lock (_captureGate)
             {
                 Volatile.Write(ref _audioAccepting, 0);
-                _audioCaptureService.Stop();
             }
+
+            _audioCaptureService.Stop();
 
             await DrainPendingAudioSendsAsync();
             await _xunfeiApi.StopAndSendLastFrameAsync();

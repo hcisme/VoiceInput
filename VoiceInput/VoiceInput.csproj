@@ -42,7 +42,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="NAudio" Version="2.3.0" />
+        <PackageReference Include="NAudio" Version="3.4.0" />
         <PackageReference Include="SharpHook" Version="7.1.2" />
     </ItemGroup>
 </Project>
