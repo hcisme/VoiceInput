@@ -55,6 +55,7 @@ public partial class App : Application
         var appName = Assembly.GetExecutingAssembly().GetName().Name ?? AppPaths.AppName;
 
         InitServices(appName);
+        _trayMenuWindow = TrayMenuWindow.CreateWarmedUp();
         InitXunfeiApi();
         InitLifecycleAndHotkey();
 
@@ -130,15 +131,12 @@ public partial class App : Application
 
     private VoiceOverlayWindow GetOrCreateOverlayWindow()
     {
-        return _overlayWindow ??= new VoiceOverlayWindow
-        {
-            ShowInTaskbar = false
-        };
+        return _overlayWindow;
     }
 
     private TrayMenuWindow GetOrCreateTrayMenuWindow()
     {
-        return _trayMenuWindow ??= new TrayMenuWindow();
+        return _trayMenuWindow;
     }
 
     private void InitServices(string appName)

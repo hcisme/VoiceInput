@@ -14,11 +14,6 @@ public class AppConfig
 
 public static class ConfigManager
 {
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        WriteIndented = true
-    };
-
     public static AppConfig LoadConfig()
     {
         var configDirPath = AppPaths.ConfigDirectory;
@@ -31,14 +26,14 @@ public static class ConfigManager
             if (!File.Exists(configFilePath))
             {
                 var defaultConfig = new AppConfig();
-                var defaultJson = JsonSerializer.Serialize(defaultConfig, JsonOptions);
+                var defaultJson = JsonSerializer.Serialize(defaultConfig, AppConfigJsonContext.Default.AppConfig);
 
                 File.WriteAllText(configFilePath, defaultJson);
                 return defaultConfig;
             }
 
             var configJson = File.ReadAllText(configFilePath);
-            return JsonSerializer.Deserialize<AppConfig>(configJson, JsonOptions) ?? new AppConfig();
+            return JsonSerializer.Deserialize(configJson, AppConfigJsonContext.Default.AppConfig) ?? new AppConfig();
         }
         catch (Exception ex)
         {

@@ -192,21 +192,21 @@ public class XunfeiApi(string? appId, string? apiSecret, string? apiKey) : IDisp
                 if (!ReferenceEquals(Volatile.Read(ref _session), session)) return;
                 if (session.WebSocket.State != WebSocketState.Open) return;
 
-                var requestObj = new
+                var buffer = new ArrayBufferWriter<byte>(128);
+                using (var writer = new Utf8JsonWriter(buffer))
                 {
-                    data = new
-                    {
-                        status = 2,
-                        format = AudioFormat,
-                        encoding = AudioEncoding,
-                        audio = ""
-                    }
-                };
+                    writer.WriteStartObject();
+                    writer.WriteStartObject("data");
+                    writer.WriteNumber("status", 2);
+                    writer.WriteString("format", AudioFormat);
+                    writer.WriteString("encoding", AudioEncoding);
+                    writer.WriteString("audio", string.Empty);
+                    writer.WriteEndObject();
+                    writer.WriteEndObject();
+                }
 
-                var json = JsonSerializer.Serialize(requestObj);
-                var bytes = Encoding.UTF8.GetBytes(json);
                 await session.WebSocket.SendAsync(
-                    new ArraySegment<byte>(bytes),
+                    buffer.WrittenMemory,
                     WebSocketMessageType.Text,
                     true,
                     session.Cts.Token);

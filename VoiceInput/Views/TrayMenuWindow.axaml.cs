@@ -23,6 +23,19 @@ public partial class TrayMenuWindow : Window
         Deactivated += (s, e) => { _ = HideWithAnimation(); };
     }
 
+    public static TrayMenuWindow CreateWarmedUp()
+    {
+        var window = new TrayMenuWindow
+        {
+            ShowActivated = false,
+            Position = new PixelPoint(-32000, -32000)
+        };
+
+        window.Show();
+        window.Hide();
+        return window;
+    }
+
     public void ShowWithAnimation(int x, int y)
     {
         _animationToken += 1;

@@ -5,25 +5,26 @@
         <Nullable>enable</Nullable>
         <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
         
-        <SelfContained>true</SelfContained>
-        <PublishTrimmed>false</PublishTrimmed>
+        <PublishAot>true</PublishAot>
+<!--        <SelfContained>true</SelfContained>-->
+<!--        <PublishTrimmed>false</PublishTrimmed>-->
         <PublishSingleFile>false</PublishSingleFile>
         <RuntimeIdentifier>win-x64</RuntimeIdentifier>
         
         <ApplicationManifest>app.manifest</ApplicationManifest>
-        <UseWindowsForms>true</UseWindowsForms>
         <ApplicationIcon>Assets/favicon.ico</ApplicationIcon>
         
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         
-        <Version>1.0.13</Version>
+        <Version>1.1.0</Version>
         <Product>VoiceInput</Product>
         <Authors>chihaicheng</Authors>
         <Copyright>Copyright © 2026 chihaicheng</Copyright>
     </PropertyGroup>
 
     <ItemGroup>
-        <AvaloniaResource Include="Assets/**"/>
+        <AvaloniaResource Include="Assets/**" Exclude="Assets/favicon.ico"/>
+        <EmbeddedResource Include="Assets/favicon.ico" LogicalName="VoiceInput.Assets.favicon.ico" />
     </ItemGroup>
 
     <ItemGroup>
