@@ -8,6 +8,7 @@
         ShowInTaskbar="False"
         Background="Transparent"
         TransparencyLevelHint="Transparent"
+        RequestedThemeVariant="Light"
         SizeToContent="WidthAndHeight"
         MinWidth="120"
         CanResize="False"
@@ -46,7 +47,9 @@
         </Border.Transitions>
 
         <StackPanel>
-            <Button Content="退出" Click="Exit_Click" HorizontalAlignment="Stretch" />
+            <Button Click="Exit_Click" HorizontalAlignment="Stretch">
+                <TextBlock Text="退出" Foreground="#333333" />
+            </Button>
         </StackPanel>
     </Border>
 </Window>
