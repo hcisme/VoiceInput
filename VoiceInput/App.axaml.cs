@@ -20,6 +20,7 @@ public partial class App : Application
 {
     private VoiceOverlayWindow _overlayWindow = null!;
     private TrayMenuWindow _trayMenuWindow = null!;
+    private SettingsWindow? _settingsWindow;
     private XunfeiApi _xunfeiApi = null!;
     private RecordingController _recordingController = null!;
 
@@ -165,15 +166,31 @@ public partial class App : Application
             var screen = trayMenuWindow.Screens?.Primary;
 
             x = screen?.WorkingArea.X ?? 100;
-            y = (screen?.WorkingArea.Bottom ?? 100) - 60;
+            y = (screen?.WorkingArea.Bottom ?? 100) - 100;
         }
         else
         {
             x -= 100;
-            y -= 50;
+            y -= 95;
         }
 
         trayMenuWindow.ShowWithAnimation(x, y);
+    }
+
+    public void OpenSettingsWindow()
+    {
+        if (_settingsWindow is not null)
+        {
+            _settingsWindow.Activate();
+            return;
+        }
+
+        var currentConfig = ConfigManager.LoadConfig();
+        _settingsWindow = new SettingsWindow(currentConfig,
+            config => { _xunfeiApi.UpdateCredentials(config.AppId, config.ApiSecret, config.ApiKey); }
+        );
+        _settingsWindow.Closed += (_, _) => _settingsWindow = null;
+        _settingsWindow.Show();
     }
 
     private void InitLifecycleAndHotkey()
@@ -221,5 +238,4 @@ public partial class App : Application
             desktop.Shutdown();
         }
     }
-
 }

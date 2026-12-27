@@ -10,7 +10,7 @@ namespace VoiceInput.Views;
 
 public partial class TrayMenuWindow : Window
 {
-    private Border _mainBorder = null!;
+    private readonly Border _mainBorder;
     private int _animationToken;
 
     public TrayMenuWindow()
@@ -64,6 +64,19 @@ public partial class TrayMenuWindow : Window
         await Task.Delay(100);
 
         if (_animationToken == currentToken) Hide();
+    }
+
+    private async void Settings_Click(object? sender, RoutedEventArgs e)
+    {
+        try
+        {
+            await HideWithAnimation();
+            (Application.Current as App)?.OpenSettingsWindow();
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "打开设置窗口时发生异常");
+        }
     }
 
     private async void Exit_Click(object? sender, RoutedEventArgs e)

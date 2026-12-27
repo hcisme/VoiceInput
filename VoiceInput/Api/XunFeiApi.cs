@@ -41,9 +41,9 @@ public class XunfeiApi(string? appId, string? apiSecret, string? apiKey) : IDisp
     private static readonly TimeSpan ConnectTimeout = TimeSpan.FromSeconds(10);
     private static readonly TimeSpan CloseTimeout = TimeSpan.FromSeconds(2);
 
-    private readonly string _appId = appId ?? string.Empty;
-    private readonly string _apiSecret = apiSecret ?? string.Empty;
-    private readonly string _apiKey = apiKey ?? string.Empty;
+    private string _appId = appId ?? string.Empty;
+    private string _apiSecret = apiSecret ?? string.Empty;
+    private string _apiKey = apiKey ?? string.Empty;
 
     private readonly SemaphoreSlim _sendGate = new(1, 1);
     private Session? _session;
@@ -51,6 +51,13 @@ public class XunfeiApi(string? appId, string? apiSecret, string? apiKey) : IDisp
     public event Action<string>? OnTextChanged;
 
     private bool _disposed;
+
+    public void UpdateCredentials(string? appId, string? apiSecret, string? apiKey)
+    {
+        _appId = appId ?? string.Empty;
+        _apiSecret = apiSecret ?? string.Empty;
+        _apiKey = apiKey ?? string.Empty;
+    }
 
     public async Task ConnectAsync()
     {

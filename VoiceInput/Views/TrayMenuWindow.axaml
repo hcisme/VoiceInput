@@ -46,7 +46,10 @@
                 </Transitions>
             </Border.Transitions>
 
-            <StackPanel>
+            <StackPanel Spacing="2">
+                <Button Click="Settings_Click" HorizontalAlignment="Stretch">
+                    <TextBlock Text="设置" Foreground="#333333" />
+                </Button>
                 <Button Click="Exit_Click" HorizontalAlignment="Stretch">
                     <TextBlock Text="退出" Foreground="#333333" />
                 </Button>

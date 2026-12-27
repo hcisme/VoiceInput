@@ -1,0 +1,93 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="VoiceInput.Views.SettingsWindow"
+        Title="VoiceInput 设置"
+        Width="440"
+        SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        RequestedThemeVariant="Light"
+        Background="#F8F9FA">
+
+    <Window.Styles>
+        <Style Selector="TextBlock.field-label">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Foreground" Value="#333333" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="10,8" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#D0D5DD" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="Button.action-btn">
+            <Setter Property="MinWidth" Value="84" />
+            <Setter Property="Padding" Value="16,8" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.primary-btn">
+            <Setter Property="Background" Value="#22C55E" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="Button.primary-btn:pointerover">
+            <Setter Property="Background" Value="#16A34A" />
+        </Style>
+        <Style Selector="Button.secondary-btn">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Foreground" Value="#333333" />
+            <Setter Property="BorderBrush" Value="#D0D5DD" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="Button.secondary-btn:pointerover">
+            <Setter Property="Background" Value="#F3F4F6" />
+        </Style>
+    </Window.Styles>
+
+    <StackPanel Margin="24" Spacing="16">
+        <StackPanel Spacing="4">
+            <TextBlock Text="讯飞语音听写配置"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       Foreground="#111827" />
+            <TextBlock Text="配置保存后立即生效，无需重启程序。"
+                       FontSize="12"
+                       Foreground="#6B7280" />
+        </StackPanel>
+
+        <StackPanel>
+            <TextBlock Classes="field-label" Text="AppId" />
+            <TextBox Name="AppIdTextBox" PlaceholderText="请输入讯飞 AppId" />
+        </StackPanel>
+
+        <StackPanel>
+            <TextBlock Classes="field-label" Text="ApiSecret" />
+            <TextBox Name="ApiSecretTextBox" PlaceholderText="请输入讯飞 ApiSecret" />
+        </StackPanel>
+
+        <StackPanel>
+            <TextBlock Classes="field-label" Text="ApiKey" />
+            <TextBox Name="ApiKeyTextBox" PlaceholderText="请输入讯飞 ApiKey" />
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Spacing="10"
+                    Margin="0,8,0,0">
+            <Button Classes="action-btn secondary-btn"
+                    Content="取消"
+                    IsCancel="True"
+                    Click="Cancel_Click" />
+            <Button Classes="action-btn primary-btn"
+                    Content="确定"
+                    IsDefault="True"
+                    Click="Confirm_Click" />
+        </StackPanel>
+    </StackPanel>
+</Window>

@@ -41,4 +41,24 @@ public static class ConfigManager
             return new AppConfig();
         }
     }
+
+    public static bool SaveConfig(AppConfig config)
+    {
+        var configDirPath = AppPaths.ConfigDirectory;
+        var configFilePath = AppPaths.ConfigFilePath;
+
+        try
+        {
+            Directory.CreateDirectory(configDirPath);
+            var json = JsonSerializer.Serialize(config, AppConfigJsonContext.Default.AppConfig);
+            File.WriteAllText(configFilePath, json);
+            Log.Information("配置文件已保存：{ConfigPath}", configFilePath);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "配置文件保存失败：{ConfigPath}", configFilePath);
+            return false;
+        }
+    }
 }
