@@ -1,11 +1,13 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <OutputType>WinExe</OutputType>
-        <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+        <TargetFramework>net10.0-windows</TargetFramework>
         <Nullable>enable</Nullable>
+        <WarningsAsErrors>Nullable</WarningsAsErrors>
         <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
         
         <PublishAot>true</PublishAot>
+        <StripSymbols>true</StripSymbols>
 <!--        <SelfContained>true</SelfContained>-->
 <!--        <PublishTrimmed>false</PublishTrimmed>-->
         <PublishSingleFile>false</PublishSingleFile>
@@ -16,7 +18,7 @@
         
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         
-        <Version>1.1.1</Version>
+        <Version>1.1.2</Version>
         <Product>VoiceInput</Product>
         <Authors>chihaicheng</Authors>
         <Copyright>Copyright © 2026 chihaicheng</Copyright>

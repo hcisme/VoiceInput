@@ -5,7 +5,7 @@
 $ErrorActionPreference = "Stop"
 $RepoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $ProjectDir = Join-Path $RepoRoot "VoiceInput"
-$PublishDir = Join-Path $ProjectDir "bin/Release/net10.0-windows10.0.17763.0/win-x64/publish"
+$PublishDir = Join-Path $ProjectDir "bin/Release/net10.0-windows/win-x64/publish"
 $OutputName = "VoiceInput_Setup_v${Version}.exe"
 
 $resolvedRoot = [System.IO.Path]::GetFullPath($RepoRoot)
@@ -20,7 +20,7 @@ if (Test-Path -LiteralPath $PublishDir) {
 }
 
 dotnet publish "$ProjectDir/VoiceInput.csproj" `
-    -f net10.0-windows10.0.17763.0 `
+    -f net10.0-windows `
     -r win-x64 `
     -c Release `
     -p:DebugType=none `

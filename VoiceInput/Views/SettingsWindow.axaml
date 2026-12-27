@@ -21,6 +21,8 @@
             <Setter Property="Padding" Value="10,8" />
             <Setter Property="CornerRadius" Value="6" />
             <Setter Property="Background" Value="White" />
+            <Setter Property="Foreground" Value="#111827" />
+            <Setter Property="CaretBrush" Value="#111827" />
             <Setter Property="BorderBrush" Value="#D0D5DD" />
             <Setter Property="BorderThickness" Value="1" />
         </Style>
