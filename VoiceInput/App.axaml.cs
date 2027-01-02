@@ -160,21 +160,7 @@ public partial class App : Application
     private void ShowTrayMenu(int x, int y)
     {
         var trayMenuWindow = GetOrCreateTrayMenuWindow();
-
-        if (x < 0 || y < 0)
-        {
-            var screen = trayMenuWindow.Screens?.Primary;
-
-            x = screen?.WorkingArea.X ?? 100;
-            y = (screen?.WorkingArea.Bottom ?? 100) - 100;
-        }
-        else
-        {
-            x -= 100;
-            y -= 95;
-        }
-
-        trayMenuWindow.ShowWithAnimation(x, y);
+        trayMenuWindow.ShowAt(x, y);
     }
 
     public void OpenSettingsWindow()
